@@ -18,15 +18,15 @@
 
 ### T02 — classify(command) returns auto, approve or block from a configuration file outside the repository; commit, push, destructive and non-public package index commands are blocked; unknown commands need approval.
 
-- state/risk: active / medium
+- state/risk: done / medium
 - requirements: FR-11, FR-13, FR-14, FR-32, NFR-13
 - scope: tern/rules.py, tests/test_t02.py
-- gates: tests: .venv/bin/python -m pytest -q tests/test_t02.py, independent-review: pending
+- gates: tests: .venv/bin/python -m pytest -q tests/test_t02.py, independent-review: pass
 - next: Run the task pre-flight.
 
 ### T03 — Runs a classified command without a shell in the repository, without credential variables; each approval covers one action; a refusal runs nothing; no other network access is offered.
 
-- state/risk: queued / medium
+- state/risk: active / medium
 - requirements: FR-10, FR-33, NFR-2
 - scope: tern/run.py, tests/test_t03.py
 - gates: tests: .venv/bin/python -m pytest -q tests/test_t03.py, independent-review: pending
