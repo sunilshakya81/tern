@@ -1,0 +1,30 @@
+{
+  "task": "T03",
+  "gate": "tests",
+  "kind": "command",
+  "attempt": "66511176-5e12-48dc-8cb4-35ed1e1344b1",
+  "command": ".venv/bin/python -m pytest -q tests/test_t03.py",
+  "started_at": "2026-12-13T08:27:07.978Z",
+  "observed_at": "2026-12-13T08:27:08.382Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "............                                                             [100%]\n12 passed in 0.21s\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "28b61627f8855036f5f2cf8222ce0eb5c660666c",
+    "dirty": true
+  },
+  "source_hash": "40b860b96443009d8d2c0654b60e84099fd32a50c0f4cd677e8a68fad1a3ba45",
+  "before_hash": "40b860b96443009d8d2c0654b60e84099fd32a50c0f4cd677e8a68fad1a3ba45",
+  "config_hash": "70402ef5a5cc642c7242ce6352644d8d5daa9c8cded6ac40041f0c5f0f869fea",
+  "environment": {
+    "node": "v26.7.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "56321c1f4273af8268c9338a53bccfea4b56a58ce176fea148c9b411caecd19b"
+}
