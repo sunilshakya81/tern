@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T12:54:12.826Z",
-    "updated_at": "2026-12-12T13:59:08.496Z"
+    "updated_at": "2026-12-13T08:07:25.076Z"
   },
   "policy": {
     "ponytail": "full",
@@ -262,6 +262,18 @@
       "recorded_at": "2026-12-12T13:56:59.482Z",
       "paths": [],
       "tags": []
+    },
+    {
+      "id": "DECISION-24d76bae",
+      "title": "Command rules fixed in code",
+      "text": "T02: classify(argv, repo) takes its rules from tern/rules.py; there is no command configuration file for now, so editing a file cannot loosen them. Supersedes the 'configuration file outside the repository' wording in the T02 outcome and design 01. Secret paths and paths outside the repository are blocked in T02; shells and wrappers are blocked.",
+      "status": "accepted",
+      "source": "user, T02",
+      "recorded_at": "2026-12-13T08:07:24.718Z",
+      "paths": [
+        "tern/rules.py"
+      ],
+      "tags": []
     }
   ],
   "knowledge": [],
@@ -391,8 +403,14 @@
           "kind": "command",
           "command": ".venv/bin/python -m pytest -q tests/test_t02.py",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T02-tests-eee87e73-9faf-4a94-9432-5195d1a9c4ff.json",
+            "hash": "66ae826bb847b961c145eade748721440bc366139c1deae4bfd605cbd3f2ed59",
+            "source_hash": "390933aea8fed4e07f2bcb6b75885c99ff5b9dc6787583920299309f753ecbfb",
+            "config_hash": "4f2328975e4c7dd0dd7b4281178ce3ec5196cbb1ffdf91946c56edd39641b19c",
+            "observed_at": "2026-12-13T08:07:25.040Z"
+          }
         },
         {
           "id": "independent-review",
@@ -948,6 +966,30 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-12-12T13:59:08.254Z"
+    },
+    {
+      "id": "eee87e73-9faf-4a94-9432-5195d1a9c4ff",
+      "task": "T02",
+      "kind": "gate",
+      "command": ".venv/bin/python -m pytest -q tests/test_t02.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 13303,
+      "child_pid": 13347,
+      "started_at": "2026-12-13T08:07:24.815Z",
+      "status": "passed",
+      "before_hash": "390933aea8fed4e07f2bcb6b75885c99ff5b9dc6787583920299309f753ecbfb",
+      "config_hash": "4f2328975e4c7dd0dd7b4281178ce3ec5196cbb1ffdf91946c56edd39641b19c",
+      "environment": {
+        "node": "v26.7.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-13T08:07:25.040Z"
     }
   ],
   "authorizations": [],
