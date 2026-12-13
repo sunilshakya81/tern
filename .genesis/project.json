@@ -1,0 +1,968 @@
+{
+  "schema_version": 2,
+  "project": {
+    "name": "tern",
+    "mode": "init",
+    "profile": "prototype",
+    "objective": "A terminal-based agent that, given a failing test in a single local Python repository, diagnoses the cause, makes the minimal code changes needed to fix it, verifies the fix by running the test suite, and presents the result to the developer for review.",
+    "constraints": [],
+    "non_goals": [],
+    "trust_boundary": "local repository",
+    "created_at": "2026-12-12T12:54:12.826Z",
+    "updated_at": "2026-12-12T13:59:08.496Z"
+  },
+  "policy": {
+    "ponytail": "full",
+    "autonomy": "human-in-the-loop",
+    "learned_rule_promotion": "human-required",
+    "cleanup": "propose-only",
+    "traces": {
+      "storage": "local",
+      "commit_raw": false,
+      "redact_secrets": true
+    }
+  },
+  "lifecycle": {
+    "phase": "build",
+    "status": "active",
+    "active_task": "T02",
+    "blocker": null,
+    "next_action": "Run the task pre-flight."
+  },
+  "commands": {},
+  "workflow": {
+    "type": "new-product",
+    "started_at": "2026-12-12T12:54:12.830Z",
+    "spec_check": {
+      "at": "2026-12-12T13:04:39.603Z",
+      "source_hash": "0b79fe48a35183988eae50604f194ad7b1809daadce6b0a7dd87a8169a1a8444",
+      "requirements": [
+        "AC-6",
+        "AC-7",
+        "AC-8",
+        "AC-9",
+        "FR-1",
+        "FR-10",
+        "FR-11",
+        "FR-12",
+        "FR-13",
+        "FR-14",
+        "FR-15",
+        "FR-16",
+        "FR-17",
+        "FR-18",
+        "FR-19",
+        "FR-2",
+        "FR-20",
+        "FR-21",
+        "FR-22",
+        "FR-23",
+        "FR-24",
+        "FR-25",
+        "FR-26",
+        "FR-27",
+        "FR-28",
+        "FR-29",
+        "FR-3",
+        "FR-30",
+        "FR-31",
+        "FR-32",
+        "FR-33",
+        "FR-4",
+        "FR-5",
+        "FR-6",
+        "FR-7",
+        "FR-8",
+        "FR-9",
+        "NFR-1",
+        "NFR-10",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-15",
+        "NFR-2",
+        "NFR-3",
+        "NFR-4",
+        "NFR-5",
+        "NFR-6",
+        "NFR-7",
+        "NFR-8",
+        "NFR-9"
+      ]
+    },
+    "plan_check": {
+      "at": "2026-12-12T13:08:49.402Z",
+      "source_hash": "06cc6ffe2095206350c2ea1fa6b2f4b0dea3bc1d06a9848318c3ea244495c6ef"
+    },
+    "plan_approval": {
+      "human": "Sunil",
+      "reason": "Approved 12 tasks in order, without crash recovery.",
+      "at": "2026-12-12T13:56:59.560Z",
+      "source_hash": "06cc6ffe2095206350c2ea1fa6b2f4b0dea3bc1d06a9848318c3ea244495c6ef"
+    }
+  },
+  "artifacts": [
+    {
+      "id": "SPEC-1",
+      "type": "specification",
+      "path": "SPEC.md",
+      "status": "approved",
+      "requirements": [
+        "AC-6",
+        "AC-7",
+        "AC-8",
+        "AC-9",
+        "FR-1",
+        "FR-10",
+        "FR-11",
+        "FR-12",
+        "FR-13",
+        "FR-14",
+        "FR-15",
+        "FR-16",
+        "FR-17",
+        "FR-18",
+        "FR-19",
+        "FR-2",
+        "FR-20",
+        "FR-21",
+        "FR-22",
+        "FR-23",
+        "FR-24",
+        "FR-25",
+        "FR-26",
+        "FR-27",
+        "FR-28",
+        "FR-29",
+        "FR-3",
+        "FR-30",
+        "FR-31",
+        "FR-32",
+        "FR-33",
+        "FR-4",
+        "FR-5",
+        "FR-6",
+        "FR-7",
+        "FR-8",
+        "FR-9",
+        "NFR-1",
+        "NFR-10",
+        "NFR-11",
+        "NFR-12",
+        "NFR-13",
+        "NFR-15",
+        "NFR-2",
+        "NFR-3",
+        "NFR-4",
+        "NFR-5",
+        "NFR-6",
+        "NFR-7",
+        "NFR-8",
+        "NFR-9"
+      ],
+      "source_hash": "0b79fe48a35183988eae50604f194ad7b1809daadce6b0a7dd87a8169a1a8444",
+      "approval": {
+        "human": "Sunil",
+        "reason": "Approved: no isolation in v1; integration-test rule conditional on validation against repositories; code transmission disabled pending authorization.",
+        "at": "2026-12-12T13:08:27.103Z",
+        "source_hash": "0b79fe48a35183988eae50604f194ad7b1809daadce6b0a7dd87a8169a1a8444"
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "ASSUMPTION-d17a6621",
+      "text": "Integration tests are under tests/integration/ or marked integration; conditionally approved, validate against team repositories.",
+      "status": "open",
+      "source": "user at spec approval",
+      "recorded_at": "2026-12-12T13:01:21.844Z",
+      "paths": [],
+      "tags": []
+    }
+  ],
+  "invariants": [
+    {
+      "id": "INVARIANT-cbe45ee5",
+      "text": "The agent never changes a test assertion or an integration test, and every code modification needs developer approval.",
+      "source": "user, FR-28 FR-29 FR-30",
+      "recorded_at": "2026-12-12T12:54:39.723Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "INVARIANT-bbda87cc",
+      "text": "Build only what the approved SPEC.md requires: no over-engineering, no extra features. Tasks fit one session and map to requirement IDs; validate each before creating it. Explain limitations instead of silently changing the implementation.",
+      "source": "user at spec approval",
+      "recorded_at": "2026-12-12T13:08:27.190Z",
+      "paths": [],
+      "tags": []
+    }
+  ],
+  "decisions": [
+    {
+      "id": "DECISION-398fcdab",
+      "title": "No sandbox in v1",
+      "text": "The agent runs on the developer laptop; rules bind its own tool calls only. Container sandbox is a later hardening step.",
+      "status": "superseded",
+      "source": "user, PRD D16",
+      "recorded_at": "2026-12-12T12:54:39.596Z",
+      "paths": [],
+      "tags": [],
+      "superseded_by": "DECISION-09b38ff2"
+    },
+    {
+      "id": "DECISION-abba651c",
+      "title": "Own loop, Claude Sonnet by default",
+      "text": "Python, Messages API loop on the laptop, default model claude-sonnet-5-5 set in configuration.",
+      "status": "accepted",
+      "source": "user, design X1 X2",
+      "recorded_at": "2026-12-12T12:54:39.660Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-09b38ff2",
+      "title": "Isolated test execution required in v1",
+      "text": "Implement and verify isolation before any automated test execution. Technology not yet chosen.",
+      "status": "superseded",
+      "source": "user at spec approval",
+      "recorded_at": "2026-12-12T13:01:21.697Z",
+      "paths": [],
+      "tags": [],
+      "supersedes": "DECISION-398fcdab",
+      "superseded_by": "DECISION-87f708ce"
+    },
+    {
+      "id": "DECISION-4217dc25",
+      "title": "Code transmission disabled",
+      "text": "Claude provider architecture approved; sending repository code stays disabled until authorization is recorded. Authorizer not named.",
+      "status": "accepted",
+      "source": "user at spec approval",
+      "recorded_at": "2026-12-12T13:01:21.771Z",
+      "paths": [],
+      "tags": []
+    },
+    {
+      "id": "DECISION-87f708ce",
+      "title": "No isolation in v1",
+      "text": "No sandbox or isolated test execution in v1; test commands run automatically. Later hardening step.",
+      "status": "accepted",
+      "source": "user, after spec approval",
+      "recorded_at": "2026-12-12T13:04:39.670Z",
+      "paths": [],
+      "tags": [],
+      "supersedes": "DECISION-09b38ff2"
+    },
+    {
+      "id": "DECISION-961184f6",
+      "title": "No crash recovery for now",
+      "text": "Crash recovery is not a v1 requirement and is not built.",
+      "status": "accepted",
+      "source": "user at plan approval",
+      "recorded_at": "2026-12-12T13:56:59.482Z",
+      "paths": [],
+      "tags": []
+    }
+  ],
+  "knowledge": [],
+  "tasks": [
+    {
+      "id": "SPEC-1",
+      "outcome": "Produce an approved, implementation-ready product specification",
+      "state": "done",
+      "risk": "medium",
+      "owner": null,
+      "scope": [
+        "SPEC.md"
+      ],
+      "dependencies": [],
+      "requirements": [],
+      "gates": [
+        {
+          "id": "independent-review",
+          "command": "",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "human": "Sunil",
+            "reason": "Approved: no isolation in v1; integration-test rule conditional on validation against repositories; code transmission disabled pending authorization.",
+            "source_hash": "95bddfd2f193488b2e2cb6bba5b368d68e8d23958e98c148687da3b59d9fa1c9",
+            "observed_at": "2026-12-12T13:08:27.103Z"
+          },
+          "kind": "review"
+        }
+      ],
+      "next_action": "Interview the human, record durable context, and replace every placeholder in SPEC.md.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T12:54:12.830Z",
+      "updated_at": "2026-12-12T13:08:27.103Z"
+    },
+    {
+      "id": "T01",
+      "outcome": "tern starts in the launch directory, accepts only a local git repository, shows it, takes the task from the developer and writes a local log outside the repository. Creates .venv with pytest.",
+      "state": "done",
+      "risk": "low",
+      "owner": null,
+      "scope": [
+        "tern/cli.py",
+        "tern/log.py",
+        "tests/test_t01.py"
+      ],
+      "dependencies": [],
+      "requirements": [
+        "FR-1",
+        "FR-2",
+        "FR-4",
+        "NFR-1",
+        "NFR-5",
+        "NFR-11"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests",
+          "kind": "command",
+          "command": ".venv/bin/python -m pytest -q tests/test_t01.py",
+          "mandatory": true,
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T01-tests-de6f4154-f3da-4553-b720-ba8190c33d34.json",
+            "hash": "4db0be0c156a0ed17b73d46b5426502d035dd6e4880b47f814d85bcee815e2b9",
+            "source_hash": "20550dc1cfeebb851234adcdd16dec8d21c708b7480b999842d880f4fd8bcdf9",
+            "config_hash": "4df97ad9d680699a8447e5a5d536f63fa523ec7a9d1775d8d18ab7a4fda8282a",
+            "observed_at": "2026-12-12T13:59:08.254Z"
+          }
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T13:08:48.500Z",
+      "updated_at": "2026-12-12T13:59:08.394Z",
+      "base_manifest": {
+        ".agents/artifacts/coding-agent-design/01-tdd-loop-context-interface.md": "cf1806722eafd974cb8d71f220ffbd941de8316e911055c6e609a005dcaf3238",
+        ".agents/artifacts/coding-agent-design/02-structure-outline.md": "ce79b55ec957fb149cdd2ab7bd0353a1830f57debced9cb83831b6051186bd90",
+        ".agents/artifacts/coding-agent-design/03-task-order.md": "39d41600ef6fea1800e2f4749647bb413785cb6cda77a20f16baff513cd97d67",
+        ".agents/artifacts/coding-agent-sandbox/01-request-sandbox.md": "d96ac7545f481f27f146388dac584ee204ae2b555c9c580cc473e7f9f6652d6c",
+        ".agents/artifacts/coding-agent-sandbox/02-research-questions-sandbox.md": "e64d75cda8cd2904cdc15160850aad44c776ea95ed85dd29e9d49e72319c5fd4",
+        ".agents/artifacts/coding-agent-sandbox/03-research-sandbox.md": "ef1595c756da09297ab12631a82ec95ac60b2ae85687a6dfca3ab824a0ee2e23",
+        ".agents/artifacts/coding-agent-stage1/01-request-problem-spec.md": "acdf8d56fe800701d9dab0da8959fedf8478148ff3d7d083a1fdb658742f115b",
+        ".agents/artifacts/coding-agent-stage1/02-transcript-stage1-cleaned.md": "fab61d0b413e12f6e6b9119a94d0a03d92c160742f044200233921a50eaee768",
+        ".agents/artifacts/coding-agent-stage1/03-research-questions-boundaries.md": "63fc9c2e31d68f65b22ca77f1da17cecbbb716824e4cc42d2b0315909f50ad3d",
+        ".agents/artifacts/coding-agent-stage1/04-research-boundaries.md": "226786c66e61a75d92eab1262b86b2db77d6cb1ad3e266e2fc0d37dc4912fa6d",
+        ".agents/artifacts/coding-agent-stage1/05-prd-v1-failing-test-agent.md": "84799cc37bd27cdbf36b12a9bceab31be3ed67b5c81d4d6a5f3c41b6639b7046",
+        ".agents/artifacts/coding-agent-tools/01-tdd-permissions.md": "cdebec61bcb73ba679f5c33e19cac5a19543146544754c68151dad89b62d9bca",
+        "SPEC.md": "5a00128af8cd988a5c2f295a927c0c36d1fa825c1ffb794ab78474d67f81d840"
+      }
+    },
+    {
+      "id": "T02",
+      "outcome": "classify(command) returns auto, approve or block from a configuration file outside the repository; commit, push, destructive and non-public package index commands are blocked; unknown commands need approval.",
+      "state": "active",
+      "risk": "medium",
+      "owner": null,
+      "scope": [
+        "tern/rules.py",
+        "tests/test_t02.py"
+      ],
+      "dependencies": [
+        "T01"
+      ],
+      "requirements": [
+        "FR-11",
+        "FR-13",
+        "FR-14",
+        "FR-32",
+        "NFR-13"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests",
+          "kind": "command",
+          "command": ".venv/bin/python -m pytest -q tests/test_t02.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T13:08:48.577Z",
+      "updated_at": "2026-12-12T13:08:48.577Z",
+      "base_manifest": {
+        ".agents/artifacts/coding-agent-design/01-tdd-loop-context-interface.md": "cf1806722eafd974cb8d71f220ffbd941de8316e911055c6e609a005dcaf3238",
+        ".agents/artifacts/coding-agent-design/02-structure-outline.md": "ce79b55ec957fb149cdd2ab7bd0353a1830f57debced9cb83831b6051186bd90",
+        ".agents/artifacts/coding-agent-design/03-task-order.md": "39d41600ef6fea1800e2f4749647bb413785cb6cda77a20f16baff513cd97d67",
+        ".agents/artifacts/coding-agent-sandbox/01-request-sandbox.md": "d96ac7545f481f27f146388dac584ee204ae2b555c9c580cc473e7f9f6652d6c",
+        ".agents/artifacts/coding-agent-sandbox/02-research-questions-sandbox.md": "e64d75cda8cd2904cdc15160850aad44c776ea95ed85dd29e9d49e72319c5fd4",
+        ".agents/artifacts/coding-agent-sandbox/03-research-sandbox.md": "ef1595c756da09297ab12631a82ec95ac60b2ae85687a6dfca3ab824a0ee2e23",
+        ".agents/artifacts/coding-agent-stage1/01-request-problem-spec.md": "acdf8d56fe800701d9dab0da8959fedf8478148ff3d7d083a1fdb658742f115b",
+        ".agents/artifacts/coding-agent-stage1/02-transcript-stage1-cleaned.md": "fab61d0b413e12f6e6b9119a94d0a03d92c160742f044200233921a50eaee768",
+        ".agents/artifacts/coding-agent-stage1/03-research-questions-boundaries.md": "63fc9c2e31d68f65b22ca77f1da17cecbbb716824e4cc42d2b0315909f50ad3d",
+        ".agents/artifacts/coding-agent-stage1/04-research-boundaries.md": "226786c66e61a75d92eab1262b86b2db77d6cb1ad3e266e2fc0d37dc4912fa6d",
+        ".agents/artifacts/coding-agent-stage1/05-prd-v1-failing-test-agent.md": "84799cc37bd27cdbf36b12a9bceab31be3ed67b5c81d4d6a5f3c41b6639b7046",
+        ".agents/artifacts/coding-agent-tools/01-tdd-permissions.md": "cdebec61bcb73ba679f5c33e19cac5a19543146544754c68151dad89b62d9bca",
+        "SPEC.md": "5a00128af8cd988a5c2f295a927c0c36d1fa825c1ffb794ab78474d67f81d840",
+        "tern/cli.py": "1f4066c418f8210a3c90896066aac219d11a48de3d7f54d39cfc2a1dac8fe5bb",
+        "tern/log.py": "a2b766b54f7d03c407d8adb192dc0b6eca284073860c37028a61da48c7d0dbd3",
+        "tests/test_t01.py": "5ce8d574ecb682a9056ebf7aa7a36e006201de1f1599b3a0ed910f412beeaa0c"
+      }
+    },
+    {
+      "id": "T03",
+      "outcome": "Runs a classified command without a shell in the repository, without credential variables; each approval covers one action; a refusal runs nothing; no other network access is offered.",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [
+        "tern/run.py",
+        "tests/test_t03.py"
+      ],
+      "dependencies": [
+        "T02"
+      ],
+      "requirements": [
+        "FR-10",
+        "FR-33",
+        "NFR-2"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests",
+          "kind": "command",
+          "command": ".venv/bin/python -m pytest -q tests/test_t03.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T13:08:48.652Z",
+      "updated_at": "2026-12-12T13:08:48.652Z"
+    },
+    {
+      "id": "T04",
+      "outcome": "Runs the target test 3 times and the full suite once in the project Python environment; reports reproduced, passing, flaky or cannot run, and records the baseline for one target test.",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [
+        "tern/reproduce.py",
+        "tests/test_t04.py"
+      ],
+      "dependencies": [
+        "T03"
+      ],
+      "requirements": [
+        "FR-6",
+        "FR-24",
+        "FR-27",
+        "NFR-8",
+        "NFR-10",
+        "AC-9"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests",
+          "kind": "command",
+          "command": ".venv/bin/python -m pytest -q tests/test_t04.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T13:08:48.725Z",
+      "updated_at": "2026-12-12T13:08:48.725Z"
+    },
+    {
+      "id": "T05",
+      "outcome": "read_file and search stay inside the repository and refuse secret files; repository files, git status, diff and history are observable.",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [
+        "tern/files.py",
+        "tests/test_t05.py"
+      ],
+      "dependencies": [
+        "T04"
+      ],
+      "requirements": [
+        "FR-16",
+        "FR-31",
+        "NFR-9"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests",
+          "kind": "command",
+          "command": ".venv/bin/python -m pytest -q tests/test_t05.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T13:08:48.800Z",
+      "updated_at": "2026-12-12T13:08:48.801Z"
+    },
+    {
+      "id": "T06",
+      "outcome": "Each edit shows its diff and needs approval; originals are saved for undo; uncommitted work survives; .git, installed packages, agent config and log cannot be written.",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [
+        "tern/edit.py",
+        "tests/test_t06.py"
+      ],
+      "dependencies": [
+        "T05"
+      ],
+      "requirements": [
+        "FR-12",
+        "FR-21",
+        "FR-22",
+        "FR-28",
+        "NFR-6",
+        "NFR-7"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests",
+          "kind": "command",
+          "command": ".venv/bin/python -m pytest -q tests/test_t06.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T13:08:48.875Z",
+      "updated_at": "2026-12-12T13:08:48.876Z"
+    },
+    {
+      "id": "T07",
+      "outcome": "Edits to integration tests and changes to existing assertions are rejected; test files, conftest.py and test settings need approval each time.",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [
+        "tern/protect.py",
+        "tests/test_t07.py"
+      ],
+      "dependencies": [
+        "T06"
+      ],
+      "requirements": [
+        "FR-15",
+        "FR-29",
+        "FR-30",
+        "AC-8"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests",
+          "kind": "command",
+          "command": ".venv/bin/python -m pytest -q tests/test_t07.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T13:08:48.951Z",
+      "updated_at": "2026-12-12T13:08:48.951Z"
+    },
+    {
+      "id": "T08",
+      "outcome": "One build_context step and one model call; default model claude-sonnet-5-5 from config; file and command text only as tool results; sending repository code is off by default; tests use a scripted fake.",
+      "state": "queued",
+      "risk": "medium",
+      "owner": null,
+      "scope": [
+        "tern/model.py",
+        "tern/context.py",
+        "tests/test_t08.py"
+      ],
+      "dependencies": [
+        "T07"
+      ],
+      "requirements": [
+        "NFR-3",
+        "NFR-4",
+        "NFR-12",
+        "NFR-15"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests",
+          "kind": "command",
+          "command": ".venv/bin/python -m pytest -q tests/test_t08.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        },
+        {
+          "id": "independent-review",
+          "kind": "review",
+          "command": "",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T13:08:49.026Z",
+      "updated_at": "2026-12-12T13:08:49.026Z"
+    },
+    {
+      "id": "T09",
+      "outcome": "The loop diagnoses, edits and runs tests through the earlier tools, stops after 5 fix attempts or 15 minutes, and ends cleanly on every model stop reason.",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [
+        "tern/loop.py",
+        "tests/test_t09.py"
+      ],
+      "dependencies": [
+        "T08"
+      ],
+      "requirements": [
+        "FR-5",
+        "FR-18",
+        "FR-26"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests",
+          "kind": "command",
+          "command": ".venv/bin/python -m pytest -q tests/test_t09.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T13:08:49.100Z",
+      "updated_at": "2026-12-12T13:08:49.100Z"
+    },
+    {
+      "id": "T10",
+      "outcome": "Declines other projects, other request types, vague requests and missing test database with a reason and no change; reports causes outside its control with evidence; claims nothing it cannot see.",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [
+        "tern/prompt.py",
+        "tern/loop.py",
+        "tests/test_t10.py"
+      ],
+      "dependencies": [
+        "T09"
+      ],
+      "requirements": [
+        "FR-3",
+        "FR-7",
+        "FR-8",
+        "FR-9",
+        "FR-17",
+        "FR-19"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests",
+          "kind": "command",
+          "command": ".venv/bin/python -m pytest -q tests/test_t10.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T13:08:49.179Z",
+      "updated_at": "2026-12-12T13:08:49.179Z"
+    },
+    {
+      "id": "T11",
+      "outcome": "Code, not the model, checks the target passes and nothing newly fails, then reports one outcome with diff, commands and results; the developer accepts or rejects.",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [
+        "tern/verify.py",
+        "tests/test_t11.py"
+      ],
+      "dependencies": [
+        "T10"
+      ],
+      "requirements": [
+        "FR-20",
+        "FR-25",
+        "AC-6",
+        "AC-7"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests",
+          "kind": "command",
+          "command": ".venv/bin/python -m pytest -q tests/test_t11.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T13:08:49.255Z",
+      "updated_at": "2026-12-12T13:08:49.255Z"
+    },
+    {
+      "id": "T12",
+      "outcome": "Ctrl-C stops the model call or the running command, runs nothing further and reports.",
+      "state": "queued",
+      "risk": "low",
+      "owner": null,
+      "scope": [
+        "tern/cli.py",
+        "tern/loop.py",
+        "tests/test_t12.py"
+      ],
+      "dependencies": [
+        "T11"
+      ],
+      "requirements": [
+        "FR-23"
+      ],
+      "inputs": [],
+      "environment": [],
+      "scenarios": [],
+      "gates": [
+        {
+          "id": "tests",
+          "kind": "command",
+          "command": ".venv/bin/python -m pytest -q tests/test_t12.py",
+          "mandatory": true,
+          "status": "pending",
+          "evidence": null
+        }
+      ],
+      "next_action": "Run the task pre-flight.",
+      "blocker": null,
+      "notes": [],
+      "failures": [],
+      "limitations": [],
+      "created_at": "2026-12-12T13:08:49.328Z",
+      "updated_at": "2026-12-12T13:08:49.329Z"
+    }
+  ],
+  "learning_proposals": [],
+  "cleanup_proposals": [],
+  "controls": [],
+  "attempts": [
+    {
+      "id": "0c3bf2ec-c919-408f-a6af-1a66fbe64ed9",
+      "task": "T01",
+      "kind": "gate",
+      "command": ".venv/bin/python -m pytest -q tests/test_t01.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 9042,
+      "child_pid": 9078,
+      "started_at": "2026-12-12T13:58:45.303Z",
+      "status": "failed",
+      "before_hash": "20550dc1cfeebb851234adcdd16dec8d21c708b7480b999842d880f4fd8bcdf9",
+      "config_hash": "4df97ad9d680699a8447e5a5d536f63fa523ec7a9d1775d8d18ab7a4fda8282a",
+      "environment": {
+        "node": "v26.7.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": "source-mutated",
+      "ended_at": "2026-12-12T13:58:45.698Z"
+    },
+    {
+      "id": "c05d70a8-79dc-4992-b312-7ab572c14606",
+      "task": "T01",
+      "kind": "gate",
+      "command": ".venv/bin/python -m pytest -q tests/test_t01.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 9244,
+      "child_pid": 9280,
+      "started_at": "2026-12-12T13:58:58.271Z",
+      "status": "passed",
+      "before_hash": "694a60a608235ba0b4b6669cbd8c0675b996c3ff2f7a253f7989ec45dd5f3072",
+      "config_hash": "4df97ad9d680699a8447e5a5d536f63fa523ec7a9d1775d8d18ab7a4fda8282a",
+      "environment": {
+        "node": "v26.7.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-12T13:58:58.635Z"
+    },
+    {
+      "id": "de6f4154-f3da-4553-b720-ba8190c33d34",
+      "task": "T01",
+      "kind": "gate",
+      "command": ".venv/bin/python -m pytest -q tests/test_t01.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 9566,
+      "child_pid": 9630,
+      "started_at": "2026-12-12T13:59:07.852Z",
+      "status": "passed",
+      "before_hash": "20550dc1cfeebb851234adcdd16dec8d21c708b7480b999842d880f4fd8bcdf9",
+      "config_hash": "4df97ad9d680699a8447e5a5d536f63fa523ec7a9d1775d8d18ab7a4fda8282a",
+      "environment": {
+        "node": "v26.7.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-12T13:59:08.254Z"
+    }
+  ],
+  "authorizations": [],
+  "experiments": [],
+  "incidents": [],
+  "discovery": null,
+  "checkpoint": {
+    "at": "2026-12-12T13:59:08.480Z",
+    "revision": {
+      "commit": null,
+      "dirty": null,
+      "source_hash": "20550dc1cfeebb851234adcdd16dec8d21c708b7480b999842d880f4fd8bcdf9"
+    },
+    "active_task": "T02",
+    "next_action": "Run the task pre-flight."
+  },
+  "legacy": null
+}
