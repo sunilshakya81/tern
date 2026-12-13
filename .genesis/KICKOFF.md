@@ -4,11 +4,11 @@
 
 - objective: A terminal-based agent that, given a failing test in a single local Python repository, diagnoses the cause, makes the minimal code changes needed to fix it, verifies the fix by running the test suite, and presents the result to the developer for review.
 - phase/status: build/active
-- active task: T03 — Runs a classified command without a shell in the repository, without credential variables; each approval covers one action; a refusal runs nothing; no other network access is offered.
+- active task: T04 — Runs the target test 3 times and the full suite once in the project Python environment; reports reproduced, passing, flaky or cannot run, and records the baseline for one target test.
 - blocker: none
 - next action: Run the task pre-flight.
 - phase instruction: Implement only the active task and prove it against current sources. Check `genesis query . impact PATH` before editing shared code.
-- gates: tests:pending, independent-review:pending
+- gates: tests:pending
 - recent failures: none
 
 ## Resume
@@ -19,10 +19,10 @@ Fetch full records with `genesis context . --id ID` only when needed. Do not loa
 Ask the index before reading code: `genesis query . search|scope|callers|callees|impact|path` (`--json` for parsing). Run `genesis query . impact PATH` before editing shared code. Answers are advisory static analysis; `ambiguous` means candidates were not ruled out, so confirm in source.
 Run `genesis serve .` for a live map of the repository when structure is unclear; it reindexes on save and is read-only. Run `genesis index .` if the index is stale and nothing is watching.
 When a command, documented flag or instruction does not behave as documented, record it before working around it: `genesis trace . --event papercut --message "tried ...; expected ...; got ...; fix ..."`.
-Context fingerprint: 895294e75a145a27e1eb40e04e5f48c4102b44098322c64766e9d5a01203d8df. Use --since only after receiving that full packet; kickoff is not the packet.
-- DECISION-4217dc25: Code transmission disabled
-- DECISION-961184f6: No crash recovery for now
+Context fingerprint: fb68b3774f42c87514db665c43c54fc17f26901d1dbd3ae56096cf2ad8faea5c. Use --since only after receiving that full packet; kickoff is not the packet.
 - DECISION-87f708ce: No isolation in v1
+- DECISION-abba651c: Own loop, Claude Sonnet by default
+- DECISION-961184f6: No crash recovery for now
 Applicable invariants, active rules, authorization and proof references are in the packet. Truncated summaries are retrieval pointers, not the full evidence.
 Keep going on authorized work: stop only for a Genesis gate, an unauthorized irreversible or outward action, or a real blocker. Look before asking the human for a fact. A build task ends at an opened pull request unless pushing is restricted.
 Reuse fresh gates with --reuse. Reconcile interrupted attempts before replaying commands. Report state → evidence → blocker → next action; checkpoint before stopping.

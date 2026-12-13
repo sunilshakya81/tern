@@ -26,15 +26,15 @@
 
 ### T03 — Runs a classified command without a shell in the repository, without credential variables; each approval covers one action; a refusal runs nothing; no other network access is offered.
 
-- state/risk: active / medium
+- state/risk: done / medium
 - requirements: FR-10, FR-33, NFR-2
 - scope: tern/run.py, tests/test_t03.py
-- gates: tests: .venv/bin/python -m pytest -q tests/test_t03.py, independent-review: pending
+- gates: tests: .venv/bin/python -m pytest -q tests/test_t03.py, independent-review: pass
 - next: Run the task pre-flight.
 
 ### T04 — Runs the target test 3 times and the full suite once in the project Python environment; reports reproduced, passing, flaky or cannot run, and records the baseline for one target test.
 
-- state/risk: queued / low
+- state/risk: active / low
 - requirements: FR-6, FR-24, FR-27, NFR-8, NFR-10, AC-9
 - scope: tern/reproduce.py, tests/test_t04.py
 - gates: tests: .venv/bin/python -m pytest -q tests/test_t04.py
