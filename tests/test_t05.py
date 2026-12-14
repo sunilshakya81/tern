@@ -144,7 +144,7 @@ def agent(repo, command):
 @pytest.mark.parametrize("command", [
     "log --oneline", "log --oneline --graph", "log --oneline -- src/app.py",
     "log --oneline src/app.py", "log --oneline -n 1 -- src/app.py", "log --oneline -- src",
-    "log --oneline -- src/*.py", "show --oneline --stat HEAD~1 -- src/other.py",
+    "log --oneline -- src/*.py", "log --oneline -- :(glob)src/**", "show --oneline --stat HEAD~1 -- src/other.py",
 ])
 def test_history_matches_plain_git(history, command):
     assert agent(history, command).stdout == git(history, *command.split())
@@ -153,7 +153,7 @@ def test_history_matches_plain_git(history, command):
 @pytest.mark.parametrize("command", [
     "log -p --until", "log -p --before", "log -p --encoding", "log -p --since-as-filter",
     "log -p --decorate-refs", "log -p --exclude", "diff HEAD~1 --src-prefix",
-    "diff HEAD~1 --line-prefix", "show HEAD --encoding", "diff HEAD~3:. HEAD:.",
+    "diff HEAD~1 --line-prefix", "show HEAD --encoding", "diff HEAD~3: HEAD:",
     "diff HEAD~1^{tree} HEAD^{tree}", "log -p --follow .", "log -p --grep -L",
 ])
 def test_no_argument_form_prints_a_secret(history, command):
@@ -165,14 +165,32 @@ def test_literal_pathspecs_is_blocked(history):
 
 
 @pytest.mark.parametrize("command", [
-    "diff HEAD~3:src/app.py HEAD:src/app.py", "log --follow -p src/app.py",
-    "log --follow --oneline -p -- src/app.py", "log -L1,1:src/app.py", "log -L 1,1:src/app.py",
-    "diff --no-index src/app.py src/other.py",
+    "log -p --encoding --follow --until src/app.py", "log -p -- * --follow src/app.py",
+    "log -p -- :(glob)** --follow src/app.py", "log -p -- . -L:x", "log -p --decorate-refs -L:x",
+    "diff --src-prefix HEAD:src/app.py --dst-prefix HEAD:src/app.py", "diff -- :!x :!x",
+    "log --follow -p src/other.py", "log -L1,1:src/app.py",
+    "diff HEAD~3:src/app.py HEAD:src/app.py", "diff --no-index src/app.py src/other.py",
 ])
-def test_single_file_commands_still_work(history, command):
-    result = agent(history, command)
-    assert result.code == (1 if "--no-index" in command else 0), result.stderr
-    assert "code" in result.stdout
+def test_no_form_runs_without_the_exclusions(history, command):
+    (history / "x").write_text("")
+    (history / "!x").write_text("")
+    assert "FAKE" not in agent(history, command).stdout
+
+
+def test_history_keeps_a_merged_branch_that_only_touched_a_secret(history):
+    git(history, "checkout", "-qb", "secrets")
+    commit(history, ".env", "side FAKE\n", "side settings")
+    git(history, "checkout", "-q", "-")
+    commit(history, "src/app.py", "last code\n", "three")
+    git(history, "merge", "-q", "--no-ff", "-m", "merge secrets", "secrets")
+    for command in ["log --oneline", "log --oneline --"]:
+        assert "side settings" in agent(history, command).stdout
+
+
+def test_two_trees_are_filtered(history):
+    result = agent(history, "diff HEAD~3: HEAD:")
+    assert result.code == 0 and "code" in result.stdout
+    assert "FAKE" not in result.stdout
 
 
 def test_search_does_not_run_a_git_from_the_repository(repo, monkeypatch):

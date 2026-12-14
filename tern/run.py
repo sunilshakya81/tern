@@ -47,35 +47,6 @@ def _uses_network(argv: list[str]) -> bool:
     return Path(argv[0]).name.lower() in NETWORK or _git_command(argv) in GIT_NETWORK
 
 
-def _names_two_files(argv: list[str], repo: Path) -> bool:
-    """True for a diff of two single files, which takes no paths after them."""
-    names = [a for a in argv[argv.index("diff") + 1:] if not a.startswith("-")]
-    if len(names) != 2:
-        return False
-    if "--no-index" in argv:
-        return all((repo / name).is_file() for name in names)
-    # HEAD:src/app.py names a file; HEAD:src is a tree that may hold secrets.
-    return all(":" in name and subprocess.run(
-        ["git", "cat-file", "-t", name], cwd=repo, env=environment(),
-        capture_output=True, text=True,
-    ).stdout.strip() == "blob" for name in names)
-
-
-def _already_one_file(command: str, argv: list[str], repo: Path) -> bool:
-    """True when git limits the output to named files and refuses extra paths.
-
-    The rules have already refused a secret name among them.
-    """
-    if command == "diff":
-        return _names_two_files(argv, repo)
-    if command != "log":
-        return False
-    if any(a.startswith("-L") and ":" in "".join(argv[i:i + 2]) for i, a in enumerate(argv)):
-        return True
-    return ("--follow" in argv and (repo / argv[-1]).is_file()
-            and not any((repo / a).is_dir() for a in argv[1:] if not a.startswith("-")))
-
-
 def _names_a_path(args: list[str], repo: Path) -> bool:
     if "--" in args:
         return args[-1] != "--"
@@ -84,9 +55,13 @@ def _names_a_path(args: list[str], repo: Path) -> bool:
 
 
 def _without_secrets(argv: list[str], repo: Path) -> list[str]:
-    """Stop git from printing what is in secret files."""
+    """Stop git from printing what is in secret files.
+
+    No exceptions: a form that takes no paths (log --follow, log -L, a diff of two
+    files) fails in git rather than run unfiltered.
+    """
     command = _git_command(argv)
-    if command not in GIT_PRINTS_FILES or _already_one_file(command, argv, repo):
+    if command not in GIT_PRINTS_FILES:
         return argv
     excluded = [f":(exclude,icase,glob)**/{pattern}{inside}"
                 for pattern in SECRETS for inside in ("", "/**")]

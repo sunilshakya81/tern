@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T12:54:12.826Z",
-    "updated_at": "2026-12-14T15:59:14.145Z"
+    "updated_at": "2026-12-14T16:04:49.230Z"
   },
   "policy": {
     "ponytail": "full",
@@ -304,14 +304,28 @@
       "id": "DECISION-93b08208",
       "title": "git output excludes secret files",
       "text": "diff, log, show and grep run with exclude pathspecs for the secret patterns; --literal-pathspecs is blocked. T05 scope includes tern/run.py (approved by the user). Not covered, all needing approval: stash show/list -p, cat-file, blame, reflog -p, whatchanged -p, diff-tree -p, format-patch --stdout, show of a blob hash, content renamed or hard-linked out of a secret file, a symlink named like a secret reached through a second symlink.",
-      "status": "accepted",
+      "status": "superseded",
       "source": "user, during T05; independent review findings",
       "recorded_at": "2026-12-14T15:59:07.726Z",
       "paths": [
         "tern/run.py"
       ],
       "tags": [],
-      "supersedes": "DECISION-1c9ff4ce"
+      "supersedes": "DECISION-1c9ff4ce",
+      "superseded_by": "DECISION-61d800d5"
+    },
+    {
+      "id": "DECISION-61d800d5",
+      "title": "git output excludes secret files, with no exceptions",
+      "text": "diff, log, show and grep always run with exclude pathspecs for the secret patterns; --literal-pathspecs is blocked. Accepted cost: log --follow, log -L, diff rev:file rev:file and diff --no-index fail with a git error. Not covered, all needing approval: stash show/list -p, cat-file, blame, reflog -p, whatchanged -p, diff-tree -p, format-patch --stdout, show of a blob hash, content renamed, copied or hard-linked out of a secret file, a symlink named like a secret reached through a second symlink. Also: log with a path, or with glob characters in a --grep value, can omit commits that only touched a secret file.",
+      "status": "accepted",
+      "source": "user, during T05; second independent review",
+      "recorded_at": "2026-12-14T16:04:41.282Z",
+      "paths": [
+        "tern/run.py"
+      ],
+      "tags": [],
+      "supersedes": "DECISION-93b08208"
     }
   ],
   "knowledge": [],
@@ -669,11 +683,11 @@
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/T05-tests-2a9ef702-7e54-41bc-9a96-305ba2ebd968.json",
-            "hash": "27dfcad91d1db8e8ced38dcb6acae2603cc89ccd3a78cea5b59d9b4aece28712",
-            "source_hash": "1f85acd2738e8158e08a0006cba351e13990dbf45e5fd94f4c005104b3ceef41",
+            "path": ".genesis/evidence/T05-tests-b70273f0-017f-4d75-9d6b-0a2f5ad35caf.json",
+            "hash": "43a9c05d0ab8fc847db8efa9793c0d56e62d23c36b323fdfc101fdabf639462e",
+            "source_hash": "567bb8d17a6083f16a829dd85921eb3456d3207938d4a7dda87d7bab9af8d7db",
             "config_hash": "cbf366e6335efa0414e2583b4288768b267789505607651f166d8558e0a01c40",
-            "observed_at": "2026-12-14T15:59:13.853Z"
+            "observed_at": "2026-12-14T16:04:48.938Z"
           }
         },
         {
@@ -1296,6 +1310,30 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-12-14T15:59:13.853Z"
+    },
+    {
+      "id": "b70273f0-017f-4d75-9d6b-0a2f5ad35caf",
+      "task": "T05",
+      "kind": "gate",
+      "command": ".venv/bin/python -m pytest -q tests/test_t05.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 48840,
+      "child_pid": 48946,
+      "started_at": "2026-12-14T16:04:41.434Z",
+      "status": "passed",
+      "before_hash": "567bb8d17a6083f16a829dd85921eb3456d3207938d4a7dda87d7bab9af8d7db",
+      "config_hash": "cbf366e6335efa0414e2583b4288768b267789505607651f166d8558e0a01c40",
+      "environment": {
+        "node": "v26.7.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-14T16:04:48.938Z"
     }
   ],
   "authorizations": [],
@@ -1303,11 +1341,11 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-14T15:59:14.121Z",
+    "at": "2026-12-14T16:04:49.206Z",
     "revision": {
-      "commit": "fa22c6e7c932b88ce39f554c6decd780b32f35da",
+      "commit": "d3641c5b0318e5c660a926c8559cd15d296ce492",
       "dirty": true,
-      "source_hash": "1f85acd2738e8158e08a0006cba351e13990dbf45e5fd94f4c005104b3ceef41"
+      "source_hash": "567bb8d17a6083f16a829dd85921eb3456d3207938d4a7dda87d7bab9af8d7db"
     },
     "active_task": "T05",
     "next_action": "Run the task pre-flight."
