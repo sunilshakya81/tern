@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T12:54:12.826Z",
-    "updated_at": "2026-12-14T03:21:46.237Z"
+    "updated_at": "2026-12-14T15:48:49.871Z"
   },
   "policy": {
     "ponytail": "full",
@@ -284,6 +284,18 @@
       "recorded_at": "2026-12-14T03:20:50.830Z",
       "paths": [
         "tern/reproduce.py"
+      ],
+      "tags": []
+    },
+    {
+      "id": "DECISION-1c9ff4ce",
+      "title": "git output excludes secret files",
+      "text": "diff, log, show and grep run with exclude pathspecs for the secret patterns. T05 scope grew to include tern/run.py (approved by the user). Other approved git commands (stash show, cat-file, blame of a renamed file) and content renamed out of a secret file are not covered.",
+      "status": "accepted",
+      "source": "user, during T05",
+      "recorded_at": "2026-12-14T15:48:48.246Z",
+      "paths": [
+        "tern/run.py"
       ],
       "tags": []
     }
@@ -641,8 +653,14 @@
           "kind": "command",
           "command": ".venv/bin/python -m pytest -q tests/test_t05.py",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T05-tests-2e7d2883-c039-49e0-94db-d2ff209bcbcd.json",
+            "hash": "42c25f720eb13d71c60b4362e391e0ec25300f90180210e71ab192308cdc8f40",
+            "source_hash": "3ea6492d5144e064491bb592506c060de3225dfa6b6bf5cbf637debaf8368316",
+            "config_hash": "cbf366e6335efa0414e2583b4288768b267789505607651f166d8558e0a01c40",
+            "observed_at": "2026-12-14T15:48:49.567Z"
+          }
         },
         {
           "id": "independent-review",
@@ -1216,6 +1234,30 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-12-14T03:21:38.721Z"
+    },
+    {
+      "id": "2e7d2883-c039-49e0-94db-d2ff209bcbcd",
+      "task": "T05",
+      "kind": "gate",
+      "command": ".venv/bin/python -m pytest -q tests/test_t05.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 24692,
+      "child_pid": 24770,
+      "started_at": "2026-12-14T15:48:48.370Z",
+      "status": "passed",
+      "before_hash": "3ea6492d5144e064491bb592506c060de3225dfa6b6bf5cbf637debaf8368316",
+      "config_hash": "cbf366e6335efa0414e2583b4288768b267789505607651f166d8558e0a01c40",
+      "environment": {
+        "node": "v26.7.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-14T15:48:49.567Z"
     }
   ],
   "authorizations": [],
@@ -1223,11 +1265,11 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-14T03:21:46.208Z",
+    "at": "2026-12-14T15:48:49.846Z",
     "revision": {
-      "commit": "8ec23b79f5a7132216680195b0c93a3b52ea711b",
+      "commit": "bb8d3600fa6acc5117f0d064baddbb87c6e79d76",
       "dirty": true,
-      "source_hash": "3d96ed02cc0908f3917ea7ffd8b4797f2e536980dc91c8bb719a873b8ac61704"
+      "source_hash": "3ea6492d5144e064491bb592506c060de3225dfa6b6bf5cbf637debaf8368316"
     },
     "active_task": "T05",
     "next_action": "Run the task pre-flight."

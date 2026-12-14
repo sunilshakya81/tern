@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 from typing import Callable, NamedTuple
 
-from tern.rules import APPROVE, BLOCK, classify
+from tern.rules import APPROVE, BLOCK, SECRETS, classify
 
 # An allow-list, so a credential under an unexpected name cannot get through.
 # ponytail: tests needing other variables fail; make the list configurable when one does.
@@ -18,6 +18,7 @@ SAFE_ENV = ("PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "LC_ALL", "LC_CT
 NETWORK = {"curl", "wget", "ssh", "scp", "sftp", "rsync", "nc", "ncat", "netcat", "ftp",
            "telnet", "gh"}
 GIT_NETWORK = {"fetch", "clone", "ls-remote"}
+GIT_PRINTS_FILES = {"diff", "log", "show", "grep"}
 
 
 class Result(NamedTuple):
@@ -35,12 +36,28 @@ def _environment() -> dict[str, str]:
     return env
 
 
+def _git_command(argv: list[str]) -> str | None:
+    if Path(argv[0]).name.lower() != "git":
+        return None
+    # classify has already blocked global options that take a separate value.
+    return next((a for a in argv[1:] if not a.startswith("-")), None)
+
+
 def _uses_network(argv: list[str]) -> bool:
-    program = Path(argv[0]).name.lower()
-    if program == "git":
-        # classify has already blocked global options that take a separate value.
-        return next((a for a in argv[1:] if not a.startswith("-")), None) in GIT_NETWORK
-    return program in NETWORK
+    return Path(argv[0]).name.lower() in NETWORK or _git_command(argv) in GIT_NETWORK
+
+
+def _without_secrets(argv: list[str]) -> list[str]:
+    """Stop git from printing what is in secret files. This only narrows the command."""
+    command = _git_command(argv)
+    if command not in GIT_PRINTS_FILES:
+        return argv
+    excluded = [f":(top,exclude,icase,glob)**/{pattern}{inside}"
+                for pattern in SECRETS for inside in ("", "/**")]
+    if command in ("log", "show"):  # keep commits that only touched a secret file
+        at = argv.index(command) + 1
+        argv = [*argv[:at], "--full-history", "--sparse", *argv[at:]]
+    return argv + excluded
 
 
 def run(argv: list[str], repo: Path, approve: Callable[[list[str]], bool]) -> Result:
@@ -53,7 +70,7 @@ def run(argv: list[str], repo: Path, approve: Callable[[list[str]], bool]) -> Re
         return Result("refused")
     try:
         done = subprocess.run(
-            argv, cwd=repo, env=_environment(), stdin=subprocess.DEVNULL,
+            _without_secrets(argv), cwd=repo, env=_environment(), stdin=subprocess.DEVNULL,
             capture_output=True, text=True, errors="replace",
         )
     except OSError as error:
