@@ -110,3 +110,107 @@ def test_history_keeps_commits_that_only_touched_a_secret(repo):
         subprocess.run([*git, "commit", "-qm", message], check=True)
     result = run(["git", "log", "--oneline"], repo, lambda argv: False)
     assert "settings" in result.stdout and "code" in result.stdout
+
+
+def git(repo, *args):
+    command = ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@example.com"]
+    return subprocess.run([*command, *args], check=True, capture_output=True, text=True).stdout
+
+
+def commit(repo, name, text, message):
+    (repo / name).write_text(text)
+    git(repo, "add", "-f", name)
+    git(repo, "commit", "-qm", message)
+
+
+@pytest.fixture
+def history(repo):
+    """Two versions of an ordinary file and a secret one, then a merge."""
+    commit(repo, "src/app.py", "old code\n", "one")
+    commit(repo, ".env", "old FAKE\n", "settings")
+    git(repo, "checkout", "-qb", "side")
+    commit(repo, "src/other.py", "side code\n", "side")
+    git(repo, "checkout", "-q", "-")
+    commit(repo, "src/app.py", "new code\n", "two")
+    git(repo, "merge", "-q", "--no-ff", "-m", "merge", "side")
+    commit(repo, ".env", "new FAKE\n", "settings again")
+    return repo
+
+
+def agent(repo, command):
+    return run(["git", *command.split()], repo, lambda argv: True)
+
+
+@pytest.mark.parametrize("command", [
+    "log --oneline", "log --oneline --graph", "log --oneline -- src/app.py",
+    "log --oneline src/app.py", "log --oneline -n 1 -- src/app.py", "log --oneline -- src",
+    "log --oneline -- src/*.py", "show --oneline --stat HEAD~1 -- src/other.py",
+])
+def test_history_matches_plain_git(history, command):
+    assert agent(history, command).stdout == git(history, *command.split())
+
+
+@pytest.mark.parametrize("command", [
+    "log -p --until", "log -p --before", "log -p --encoding", "log -p --since-as-filter",
+    "log -p --decorate-refs", "log -p --exclude", "diff HEAD~1 --src-prefix",
+    "diff HEAD~1 --line-prefix", "show HEAD --encoding", "diff HEAD~3:. HEAD:.",
+    "diff HEAD~1^{tree} HEAD^{tree}", "log -p --follow .", "log -p --grep -L",
+])
+def test_no_argument_form_prints_a_secret(history, command):
+    assert "FAKE" not in agent(history, command).stdout
+
+
+def test_literal_pathspecs_is_blocked(history):
+    assert agent(history, "--literal-pathspecs log -p .").status == "blocked"
+
+
+@pytest.mark.parametrize("command", [
+    "diff HEAD~3:src/app.py HEAD:src/app.py", "log --follow -p src/app.py",
+    "log --follow --oneline -p -- src/app.py", "log -L1,1:src/app.py", "log -L 1,1:src/app.py",
+    "diff --no-index src/app.py src/other.py",
+])
+def test_single_file_commands_still_work(history, command):
+    result = agent(history, command)
+    assert result.code == (1 if "--no-index" in command else 0), result.stderr
+    assert "code" in result.stdout
+
+
+def test_search_does_not_run_a_git_from_the_repository(repo, monkeypatch):
+    (repo / "git").write_text("#!/bin/sh\ntouch ran\n")
+    (repo / "git").chmod(0o755)
+    monkeypatch.setenv("PATH", f".{os.pathsep}{os.environ['PATH']}")
+    search(repo, "needle")
+    assert not (repo / "ran").exists()
+
+
+def test_secret_name_is_refused_even_when_it_leads_to_an_ordinary_file(repo):
+    (repo / ".env.link").symlink_to(repo / "src" / "app.py")
+    with pytest.raises(ValueError, match="secret"):
+        read_file(repo, ".env.link")
+
+
+def test_git_directory_is_refused_in_any_case(repo):
+    with pytest.raises(ValueError, match="inside .git"):
+        read_file(repo, ".GIT/config")
+
+
+def test_folders_above_the_repository_do_not_make_a_file_secret(tmp_path):
+    path = (tmp_path / ".envs" / "repo").resolve()
+    path.mkdir(parents=True)
+    (path / "a.py").write_text("ok\n")
+    assert read_file(path, str(path / "a.py")) == "ok\n"
+
+
+def test_unreadable_file_is_refused_and_skipped_by_search(repo):
+    locked = repo / "locked.py"
+    locked.write_text("needle\n")
+    locked.chmod(0)
+    with pytest.raises(ValueError, match="cannot be read"):
+        read_file(repo, "locked.py")
+    assert [name for name, *_ in search(repo, "needle")] == ["src/app.py"]
+
+
+def test_search_counts_lines_and_keeps_unusual_names(repo):
+    (repo / "a\rb.py").write_text("needle\n")
+    assert ("a\rb.py", 1, "needle") in search(repo, "needle")
+    assert not [line for line in search(repo, "^$") if line[0] == "src/app.py"]
