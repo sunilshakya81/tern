@@ -1,0 +1,30 @@
+{
+  "task": "T06",
+  "gate": "tests",
+  "kind": "command",
+  "attempt": "9248363b-327e-4dbe-b374-d5d69c8ff377",
+  "command": ".venv/bin/python -m pytest -q tests/test_t06.py",
+  "started_at": "2026-12-14T16:32:58.075Z",
+  "observed_at": "2026-12-14T16:32:59.503Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "........................................................................ [ 85%]\n............                                                             [100%]\n=============================== warnings summary ===============================\n.venv/lib/python3.15/site-packages/_pytest/pathlib.py:123\n  /Users/sunilkumarshakya/Documents/ScalingSkils/ai_native_engineering_cohort/tern/.venv/lib/python3.15/site-packages/_pytest/pathlib.py:123: PytestWarning: (rm_rf) error removing /private/var/folders/y3/nfb6grz96sb9rqzwyqb7bgw00000gn/T/pytest-of-sunilkumarshakya/garbage-20cf4e77-19ef-45c4-a1c6-bd6b41a051f1/test_extended_attributes_are_k0/repo\n  <class 'OSError'>: [Errno 66] Directory not empty: '/private/var/folders/y3/nfb6grz96sb9rqzwyqb7bgw00000gn/T/pytest-of-sunilkumarshakya/garbage-20cf4e77-19ef-45c4-a1c6-bd6b41a051f1/test_extended_attributes_are_k0/repo'\n    warnings.warn(\n\n.venv/lib/python3.15/site-packages/_pytest/pathlib.py:123\n  /Users/sunilkumarshakya/Documents/ScalingSkils/ai_native_engineering_cohort/tern/.venv/lib/python3.15/site-packages/_pytest/pathlib.py:123: PytestWarning: (rm_rf) error removing /private/var/folders/y3/nfb6grz96sb9rqzwyqb7bgw00000gn/T/pytest-of-sunilkumarshakya/garbage-20cf4e77-19ef-45c4-a1c6-bd6b41a051f1/test_extended_attributes_are_k0\n  <class 'OSError'>: [Errno 66] Directory not empty: '/private/var/folders/y3/nfb6grz96sb9rqzwyqb7bgw00000gn/T/pytest-of-sunilkumarshakya/garbage-20cf4e77-19ef-45c4-a1c6-bd6b41a051f1/test_extended_attributes_are_k0'\n    warnings.warn(\n\n.venv/lib/python3.15/site-packages/_pytest/pathlib.py:123\n  /Users/sunilkumarshakya/Documents/ScalingSkils/ai_native_engineering_cohort/tern/.venv/lib/python3.15/site-packages/_pytest/pathlib.py:123: PytestWarning: (rm_rf) error removing /private/var/folders/y3/nfb6grz96sb9rqzwyqb7bgw00000gn/T/pytest-of-sunilkumarshakya/garbage-20cf4e77-19ef-45c4-a1c6-bd6b41a051f1\n  <class 'OSError'>: [Errno 66] Directory not empty: '/private/var/folders/y3/nfb6grz96sb9rqzwyqb7bgw00000gn/T/pytest-of-sunilkumarshakya/garbage-20cf4e77-19ef-45c4-a1c6-bd6b41a051f1'\n    warnings.warn(\n\n.venv/lib/python3.15/site-packages/_pytest/pathlib.py:123\n  /Users/sunilkumarshakya/Documents/ScalingSkils/ai_native_engineering_cohort/tern/.venv/lib/python3.15/site-packages/_pytest/pathlib.py:123: PytestWarning: (rm_rf) error removing /private/var/folders/y3/nfb6grz96sb9rqzwyqb7bgw00000gn/T/pytest-of-sunilkumarshakya/garbage-5ff93651-eef4-4cdf-ba05-21b46bb5770d/test_extended_attributes_are_k0/repo\n  <class 'OSError'>: [Errno 66] Directory not empty: '/private/var/folders/y3/nfb6grz96sb9rqzwyqb7bgw00000gn/T/pytest-of-sunilkumarshakya/garbage-5ff93651-eef4-4cdf-ba05-21b46bb5770d/test_extended_attributes_are_k0/repo'\n    warnings.warn(\n\n.venv/lib/python3.15/site-packages/_pytest/pathlib.py:123\n  /Users/sunilkumarshakya/Documents/ScalingSkils/ai_native_engineering_cohort/tern/.venv/lib/python3.15/site-packages/_pytest/pathlib.py:123: PytestWarning: (rm_rf) error removing /private/var/folders/y3/nfb6grz96sb9rqzwyqb7bgw00000gn/T/pytest-of-sunilkumarshakya/garbage-5ff93651-eef4-4cdf-ba05-21b46bb5770d/test_extended_attributes_are_k0\n  <class 'OSError'>: [Errno 66] Directory not empty: '/private/var/folders/y3/nfb6grz96sb9rqzwyqb7bgw00000gn/T/pytest-of-sunilkumarshakya/garbage-5ff93651-eef4-4cdf-ba05-21b46bb5770d/test_extended_attributes_are_k0'\n    warnings.warn(\n\n.venv/lib/python3.15/site-packages/_pytest/pathlib.py:123\n  /Users/sunilkumarshakya/Documents/ScalingSkils/ai_native_engineering_cohort/tern/.venv/lib/python3.15/site-packages/_pytest/pathlib.py:123: PytestWarning: (rm_rf) error removing /private/var/folders/y3/nfb6grz96sb9rqzwyqb7bgw00000gn/T/pytest-of-sunilkumarshakya/garbage-5ff93651-eef4-4cdf-ba05-21b46bb5770d\n  <class 'OSError'>: [Errno 66] Directory not empty: '/private/var/folders/y3/nfb6grz96sb9rqzwyqb7bgw00000gn/T/pytest-of-sunilkumarshakya/garbage-5ff93651-eef4-4cdf-ba05-21b46bb5770d'\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n84 passed, 6 warnings in 1.17s\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "1a2ea08e1ab700e05ca0549ad25caf16d59be5a1",
+    "dirty": true
+  },
+  "source_hash": "de689ef0976f3fa8cf00d9df7a7e7f3db65dceb91a606d842018fa21f3935fe8",
+  "before_hash": "de689ef0976f3fa8cf00d9df7a7e7f3db65dceb91a606d842018fa21f3935fe8",
+  "config_hash": "7f4899a18e0b1b09c0db4f3c6e00fc081477fc6dfadd345d61e8a4865a05e590",
+  "environment": {
+    "node": "v26.7.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "f0616fd8ed033c44fee674ba5726990a06c72196194e0be8936e5b059c9716a9"
+}

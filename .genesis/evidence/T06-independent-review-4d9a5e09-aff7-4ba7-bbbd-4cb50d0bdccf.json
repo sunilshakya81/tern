@@ -1,0 +1,13 @@
+{
+  "task": "T06",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "4d9a5e09-aff7-4ba7-bbbd-4cb50d0bdccf",
+  "human": "Sunil",
+  "reason": "Independent review passed twice (FR-12, 21, 22, 28; NFR-6, 7), last on the tree before the final low fixes: draft cleanup under a deny-delete rule, unreadable file on recheck, and tests. Those final changes were not independently reviewed. Emoji limit accepted and recorded.",
+  "observed_at": "2026-12-14T16:35:46.859Z",
+  "source_hash": "7e0e69253e267f3260f04b944753fb1f69e9faf28f2fbf592704c7dda91f13d0",
+  "config_hash": "7f4899a18e0b1b09c0db4f3c6e00fc081477fc6dfadd345d61e8a4865a05e590",
+  "reviewed_proofs": "a6f6febdb1b1d542c5bafa15f99a368934264c998c08d54ff5af0f2d41dc19c1",
+  "hash": "349f90975818220491983a3f3f6d22938886e82f374073ec342637015bb90982"
+}

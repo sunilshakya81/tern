@@ -1,0 +1,30 @@
+{
+  "task": "T06",
+  "gate": "tests",
+  "kind": "command",
+  "attempt": "9382b0af-f711-4dbe-b5c6-e3c58c389086",
+  "command": ".venv/bin/python -m pytest -q tests/test_t06.py",
+  "started_at": "2026-12-14T16:17:18.819Z",
+  "observed_at": "2026-12-14T16:17:19.616Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "..............................                                           [100%]\n30 passed in 0.57s\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "1a2ea08e1ab700e05ca0549ad25caf16d59be5a1",
+    "dirty": true
+  },
+  "source_hash": "b7cfa68578c40b514dfcd5552d72ccf06543969fe251e41ad917774df2723892",
+  "before_hash": "b7cfa68578c40b514dfcd5552d72ccf06543969fe251e41ad917774df2723892",
+  "config_hash": "7f4899a18e0b1b09c0db4f3c6e00fc081477fc6dfadd345d61e8a4865a05e590",
+  "environment": {
+    "node": "v26.7.0",
+    "platform": "darwin",
+    "arch": "arm64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "ce94f9b3c9d021bf54bfa5c3bd54215566bdb5ee03a89906345f7ead97e013f5"
+}

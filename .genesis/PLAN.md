@@ -50,15 +50,15 @@
 
 ### T06 — Each edit shows its diff and needs approval; originals are saved for undo; uncommitted work survives; .git, installed packages, agent config and log cannot be written.
 
-- state/risk: active / medium
+- state/risk: done / medium
 - requirements: FR-12, FR-21, FR-22, FR-28, NFR-6, NFR-7
 - scope: tern/edit.py, tests/test_t06.py
-- gates: tests: .venv/bin/python -m pytest -q tests/test_t06.py, independent-review: pending
+- gates: tests: .venv/bin/python -m pytest -q tests/test_t06.py, independent-review: pass
 - next: Run the task pre-flight.
 
 ### T07 — Edits to integration tests and changes to existing assertions are rejected; test files, conftest.py and test settings need approval each time.
 
-- state/risk: queued / medium
+- state/risk: active / medium
 - requirements: FR-15, FR-29, FR-30, AC-8
 - scope: tern/protect.py, tests/test_t07.py
 - gates: tests: .venv/bin/python -m pytest -q tests/test_t07.py, independent-review: pending
