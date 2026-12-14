@@ -1,0 +1,13 @@
+{
+  "task": "T05",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "1c4b97ee-afe7-4b9e-959f-8ca3252da47d",
+  "human": "Sunil",
+  "reason": "Approved with known bug parked for later: the third independent review of 398bd50 failed FR-31/NFR-9 on git output leaking secrets, including one automatic route through submodules. See the KNOWN BUG knowledge record.",
+  "observed_at": "2026-12-14T16:12:25.370Z",
+  "source_hash": "567bb8d17a6083f16a829dd85921eb3456d3207938d4a7dda87d7bab9af8d7db",
+  "config_hash": "cbf366e6335efa0414e2583b4288768b267789505607651f166d8558e0a01c40",
+  "reviewed_proofs": "bd194424983f48aa0dcc517989708e6bfed60f00970c33e0c413217f8c453a77",
+  "hash": "1e9eb7e4b34eebd6b89ad49d47cfcc8cbd29ddeee0978bb7262faee19c33bfbf"
+}

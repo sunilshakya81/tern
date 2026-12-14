@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 from typing import Callable, NamedTuple
 
-from tern.rules import APPROVE, BLOCK, classify
+from tern.rules import APPROVE, BLOCK, SECRETS, classify
 
 # An allow-list, so a credential under an unexpected name cannot get through.
 # ponytail: tests needing other variables fail; make the list configurable when one does.
@@ -18,6 +18,7 @@ SAFE_ENV = ("PATH", "HOME", "USER", "LOGNAME", "SHELL", "LANG", "LC_ALL", "LC_CT
 NETWORK = {"curl", "wget", "ssh", "scp", "sftp", "rsync", "nc", "ncat", "netcat", "ftp",
            "telnet", "gh"}
 GIT_NETWORK = {"fetch", "clone", "ls-remote"}
+GIT_PRINTS_FILES = {"diff", "log", "show", "grep"}
 
 
 class Result(NamedTuple):
@@ -27,7 +28,7 @@ class Result(NamedTuple):
     stderr: str = ""
 
 
-def _environment() -> dict[str, str]:
+def environment() -> dict[str, str]:
     env = {name: os.environ[name] for name in SAFE_ENV if name in os.environ}
     # A relative PATH entry would let a file in the repository stand in for git or pytest.
     paths = [p for p in env.get("PATH", "").split(os.pathsep) if os.path.isabs(p)]
@@ -35,25 +36,56 @@ def _environment() -> dict[str, str]:
     return env
 
 
+def _git_command(argv: list[str]) -> str | None:
+    if Path(argv[0]).name.lower() != "git":
+        return None
+    # classify has already blocked global options that take a separate value.
+    return next((a for a in argv[1:] if not a.startswith("-")), None)
+
+
 def _uses_network(argv: list[str]) -> bool:
-    program = Path(argv[0]).name.lower()
-    if program == "git":
-        # classify has already blocked global options that take a separate value.
-        return next((a for a in argv[1:] if not a.startswith("-")), None) in GIT_NETWORK
-    return program in NETWORK
+    return Path(argv[0]).name.lower() in NETWORK or _git_command(argv) in GIT_NETWORK
+
+
+def _names_a_path(args: list[str], repo: Path) -> bool:
+    if "--" in args:
+        return args[-1] != "--"
+    return any(a.startswith(":") or set("*?[") & set(a) or (repo / a).exists()
+               for a in args if not a.startswith("-"))
+
+
+def _without_secrets(argv: list[str], repo: Path) -> list[str]:
+    """Stop git from printing what is in secret files.
+
+    No exceptions: a form that takes no paths (log --follow, log -L, a diff of two
+    files) fails in git rather than run unfiltered.
+    """
+    command = _git_command(argv)
+    if command not in GIT_PRINTS_FILES:
+        return argv
+    excluded = [f":(exclude,icase,glob)**/{pattern}{inside}"
+                for pattern in SECRETS for inside in ("", "/**")]
+    at = argv.index(command) + 1
+    # Keeps commits that only touched a secret file. With a path it would also
+    # list commits that never touched that path.
+    if command in ("log", "show") and not _names_a_path(argv[at:], repo):
+        argv = [*argv[:at], "--full-history", "--sparse", *argv[at:]]
+    # Twice, so an option waiting for a value cannot swallow an exclusion.
+    return [*argv, excluded[0], *excluded]
 
 
 def run(argv: list[str], repo: Path, approve: Callable[[list[str]], bool]) -> Result:
     """Run argv if the rules allow it. approve is asked every time approval is needed."""
     argv = list(argv)  # what is approved is what runs
     decision = classify(argv, repo)
-    if decision == BLOCK or _uses_network(argv):
+    # --literal-pathspecs would turn the exclusions into ordinary file names.
+    if decision == BLOCK or _uses_network(argv) or "--literal-pathspecs" in argv:
         return Result("blocked")
     if decision == APPROVE and approve(list(argv)) is not True:
         return Result("refused")
     try:
         done = subprocess.run(
-            argv, cwd=repo, env=_environment(), stdin=subprocess.DEVNULL,
+            _without_secrets(argv, repo), cwd=repo, env=environment(), stdin=subprocess.DEVNULL,
             capture_output=True, text=True, errors="replace",
         )
     except OSError as error:
