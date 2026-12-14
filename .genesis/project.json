@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T12:54:12.826Z",
-    "updated_at": "2026-12-14T16:04:49.230Z"
+    "updated_at": "2026-12-14T16:15:00.349Z"
   },
   "policy": {
     "ponytail": "full",
@@ -25,7 +25,7 @@
   "lifecycle": {
     "phase": "build",
     "status": "active",
-    "active_task": "T05",
+    "active_task": "T06",
     "blocker": null,
     "next_action": "Run the task pre-flight."
   },
@@ -91,14 +91,14 @@
       ]
     },
     "plan_check": {
-      "at": "2026-12-12T13:08:49.402Z",
-      "source_hash": "06cc6ffe2095206350c2ea1fa6b2f4b0dea3bc1d06a9848318c3ea244495c6ef"
+      "at": "2026-12-14T16:14:46.477Z",
+      "source_hash": "2bd03a80ee560e5827997e8ead510b698c23fd05da490cbca295d52dc7705419"
     },
     "plan_approval": {
       "human": "Sunil",
-      "reason": "Approved 12 tasks in order, without crash recovery.",
-      "at": "2026-12-12T13:56:59.560Z",
-      "source_hash": "06cc6ffe2095206350c2ea1fa6b2f4b0dea3bc1d06a9848318c3ea244495c6ef"
+      "reason": "Only change: tern/run.py added to T05 scope (DECISION-d5f0ed0c).",
+      "at": "2026-12-14T16:14:46.662Z",
+      "source_hash": "2bd03a80ee560e5827997e8ead510b698c23fd05da490cbca295d52dc7705419"
     }
   },
   "artifacts": [
@@ -326,9 +326,33 @@
       ],
       "tags": [],
       "supersedes": "DECISION-93b08208"
+    },
+    {
+      "id": "DECISION-d5f0ed0c",
+      "title": "T05 scope includes tern/run.py (hand edit)",
+      "text": "tern/run.py was added to T05's scope by editing .genesis/project.json directly, with the user's permission: Genesis has no command to amend an active task's scope.",
+      "status": "accepted",
+      "source": "user, completing T05",
+      "recorded_at": "2026-12-14T16:14:00.909Z",
+      "paths": [
+        "tern/run.py"
+      ],
+      "tags": []
     }
   ],
-  "knowledge": [],
+  "knowledge": [
+    {
+      "id": "KNOWLEDGE-7efe4e8f",
+      "title": "KNOWN BUG (parked): git output can still print secrets",
+      "text": "Third independent review of 398bd50 FAILED FR-31/NFR-9; FR-16 passed. Parked for later by the user. (1) Automatic, no approval: git diff and log -p print a submodule's secret files when git config has diff.submodule=diff; suggested fix: force -c diff.submodule=short and block --submodule. Needing approval: log -p --full-diff, status -v/--verbose, log -p --merge with a conflicted secret, diff-index, diff-files, difftool, archive, fast-export, add -p, grep on a blob hash, developer git aliases. Test gaps: parts of _names_a_path and the show case of --full-history are untested.",
+      "source": "independent review of T05",
+      "tags": [],
+      "recorded_at": "2026-12-14T16:12:25.162Z",
+      "paths": [
+        "tern/run.py"
+      ]
+    }
+  ],
   "tasks": [
     {
       "id": "SPEC-1",
@@ -657,11 +681,12 @@
     {
       "id": "T05",
       "outcome": "read_file and search stay inside the repository and refuse secret files; repository files, git status, diff and history are observable.",
-      "state": "active",
+      "state": "done",
       "risk": "medium",
       "owner": null,
       "scope": [
         "tern/files.py",
+        "tern/run.py",
         "tests/test_t05.py"
       ],
       "dependencies": [
@@ -683,11 +708,11 @@
           "mandatory": true,
           "status": "pass",
           "evidence": {
-            "path": ".genesis/evidence/T05-tests-b70273f0-017f-4d75-9d6b-0a2f5ad35caf.json",
-            "hash": "43a9c05d0ab8fc847db8efa9793c0d56e62d23c36b323fdfc101fdabf639462e",
+            "path": ".genesis/evidence/T05-tests-d7ca762f-5c94-480f-b30a-ba4d83a15ce2.json",
+            "hash": "2a39e94cd4eef573a90df4c1a949caa0a5345aa211825c0c8015576f38d6cefb",
             "source_hash": "567bb8d17a6083f16a829dd85921eb3456d3207938d4a7dda87d7bab9af8d7db",
-            "config_hash": "cbf366e6335efa0414e2583b4288768b267789505607651f166d8558e0a01c40",
-            "observed_at": "2026-12-14T16:04:48.938Z"
+            "config_hash": "daaeb150e288964d996412d549007330b047a29d3bd82a26401423321bcdcb18",
+            "observed_at": "2026-12-14T16:14:59.673Z"
           }
         },
         {
@@ -695,8 +720,14 @@
           "kind": "review",
           "command": "",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T05-independent-review-32deba89-54f8-49c8-90d7-a10907318f00.json",
+            "hash": "d35e9e9b54060fbc5420ce97e8e19e13dbf6e74394500971bbf4512e857ef0b0",
+            "source_hash": "567bb8d17a6083f16a829dd85921eb3456d3207938d4a7dda87d7bab9af8d7db",
+            "config_hash": "daaeb150e288964d996412d549007330b047a29d3bd82a26401423321bcdcb18",
+            "observed_at": "2026-12-14T16:14:59.877Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -705,7 +736,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-12T13:08:48.800Z",
-      "updated_at": "2026-12-12T13:08:48.801Z",
+      "updated_at": "2026-12-14T16:15:00.108Z",
       "base_manifest": {
         ".agents/artifacts/coding-agent-design/01-tdd-loop-context-interface.md": "cf1806722eafd974cb8d71f220ffbd941de8316e911055c6e609a005dcaf3238",
         ".agents/artifacts/coding-agent-design/02-structure-outline.md": "ce79b55ec957fb149cdd2ab7bd0353a1830f57debced9cb83831b6051186bd90",
@@ -734,7 +765,7 @@
     {
       "id": "T06",
       "outcome": "Each edit shows its diff and needs approval; originals are saved for undo; uncommitted work survives; .git, installed packages, agent config and log cannot be written.",
-      "state": "queued",
+      "state": "active",
       "risk": "medium",
       "owner": null,
       "scope": [
@@ -779,7 +810,33 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-12T13:08:48.875Z",
-      "updated_at": "2026-12-12T13:08:48.876Z"
+      "updated_at": "2026-12-12T13:08:48.876Z",
+      "base_manifest": {
+        ".agents/artifacts/coding-agent-design/01-tdd-loop-context-interface.md": "cf1806722eafd974cb8d71f220ffbd941de8316e911055c6e609a005dcaf3238",
+        ".agents/artifacts/coding-agent-design/02-structure-outline.md": "ce79b55ec957fb149cdd2ab7bd0353a1830f57debced9cb83831b6051186bd90",
+        ".agents/artifacts/coding-agent-design/03-task-order.md": "39d41600ef6fea1800e2f4749647bb413785cb6cda77a20f16baff513cd97d67",
+        ".agents/artifacts/coding-agent-sandbox/01-request-sandbox.md": "d96ac7545f481f27f146388dac584ee204ae2b555c9c580cc473e7f9f6652d6c",
+        ".agents/artifacts/coding-agent-sandbox/02-research-questions-sandbox.md": "e64d75cda8cd2904cdc15160850aad44c776ea95ed85dd29e9d49e72319c5fd4",
+        ".agents/artifacts/coding-agent-sandbox/03-research-sandbox.md": "ef1595c756da09297ab12631a82ec95ac60b2ae85687a6dfca3ab824a0ee2e23",
+        ".agents/artifacts/coding-agent-stage1/01-request-problem-spec.md": "acdf8d56fe800701d9dab0da8959fedf8478148ff3d7d083a1fdb658742f115b",
+        ".agents/artifacts/coding-agent-stage1/02-transcript-stage1-cleaned.md": "fab61d0b413e12f6e6b9119a94d0a03d92c160742f044200233921a50eaee768",
+        ".agents/artifacts/coding-agent-stage1/03-research-questions-boundaries.md": "63fc9c2e31d68f65b22ca77f1da17cecbbb716824e4cc42d2b0315909f50ad3d",
+        ".agents/artifacts/coding-agent-stage1/04-research-boundaries.md": "226786c66e61a75d92eab1262b86b2db77d6cb1ad3e266e2fc0d37dc4912fa6d",
+        ".agents/artifacts/coding-agent-stage1/05-prd-v1-failing-test-agent.md": "84799cc37bd27cdbf36b12a9bceab31be3ed67b5c81d4d6a5f3c41b6639b7046",
+        ".agents/artifacts/coding-agent-tools/01-tdd-permissions.md": "cdebec61bcb73ba679f5c33e19cac5a19543146544754c68151dad89b62d9bca",
+        "SPEC.md": "5a00128af8cd988a5c2f295a927c0c36d1fa825c1ffb794ab78474d67f81d840",
+        "tern/cli.py": "1f4066c418f8210a3c90896066aac219d11a48de3d7f54d39cfc2a1dac8fe5bb",
+        "tern/files.py": "26c810a0eda2757ec89438ed0b2107a285c6470cf3a8a68ea1e13f6f3d6520f8",
+        "tern/log.py": "a2b766b54f7d03c407d8adb192dc0b6eca284073860c37028a61da48c7d0dbd3",
+        "tern/reproduce.py": "e516eed74448fa48bc45b19bca7db621cbcf01f87b0d998b5c1a73e6117bc007",
+        "tern/rules.py": "64f8d9122c6f1e5234cb4855599d873f69430625c7a339ec117f77bc52f8be50",
+        "tern/run.py": "6d0674db0f113606ae615121f1af04bc452b897e9c11e90695c2e66830d7f9e4",
+        "tests/test_t01.py": "5ce8d574ecb682a9056ebf7aa7a36e006201de1f1599b3a0ed910f412beeaa0c",
+        "tests/test_t02.py": "ff0c5d6ab26a7431768873a4f2b1e13f60d089b5ffb2f3c03eaeb9e7187ac1dd",
+        "tests/test_t03.py": "54caf52cef9096faa37169b09b89f8ee07a1fa5afacb2b292afe9bbd8a6e4cbc",
+        "tests/test_t04.py": "54f9322153d0ebedcfb932fc2011ec073ebf538e7f637371e4ea037b55509b7e",
+        "tests/test_t05.py": "dba281c58dfcba60dd4b913db738466cc5342409bdbdb56c1605d98d94124d82"
+      }
     },
     {
       "id": "T07",
@@ -1068,6 +1125,33 @@
       "human": "sunil",
       "reason": "approved",
       "revision": null
+    },
+    {
+      "id": "1c4b97ee-afe7-4b9e-959f-8ca3252da47d",
+      "at": "2026-12-14T16:12:25.370Z",
+      "action": "approve",
+      "task": "T05",
+      "human": "Sunil",
+      "reason": "Approved with known bug parked for later: the third independent review of 398bd50 failed FR-31/NFR-9 on git output leaking secrets, including one automatic route through submodules. See the KNOWN BUG knowledge record.",
+      "revision": null
+    },
+    {
+      "id": "e5c7bd86-375d-4bf4-b7a0-e57e03dca068",
+      "at": "2026-12-14T16:14:51.836Z",
+      "action": "resume",
+      "task": "T05",
+      "human": null,
+      "reason": null,
+      "revision": null
+    },
+    {
+      "id": "32deba89-54f8-49c8-90d7-a10907318f00",
+      "at": "2026-12-14T16:14:59.877Z",
+      "action": "approve",
+      "task": "T05",
+      "human": "Sunil",
+      "reason": "Approved with known bug parked for later (KNOWLEDGE-7efe4e8f): the third independent review of 398bd50 failed FR-31/NFR-9 on git output leaking secrets, including one automatic route through submodules. Re-recorded after adding tern/run.py to T05 scope; code unchanged.",
+      "revision": null
     }
   ],
   "attempts": [
@@ -1334,6 +1418,30 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-12-14T16:04:48.938Z"
+    },
+    {
+      "id": "d7ca762f-5c94-480f-b30a-ba4d83a15ce2",
+      "task": "T05",
+      "kind": "gate",
+      "command": ".venv/bin/python -m pytest -q tests/test_t05.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 70971,
+      "child_pid": 71105,
+      "started_at": "2026-12-14T16:14:52.022Z",
+      "status": "passed",
+      "before_hash": "567bb8d17a6083f16a829dd85921eb3456d3207938d4a7dda87d7bab9af8d7db",
+      "config_hash": "daaeb150e288964d996412d549007330b047a29d3bd82a26401423321bcdcb18",
+      "environment": {
+        "node": "v26.7.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-14T16:14:59.673Z"
     }
   ],
   "authorizations": [],
@@ -1341,13 +1449,13 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-14T16:04:49.206Z",
+    "at": "2026-12-14T16:15:00.325Z",
     "revision": {
-      "commit": "d3641c5b0318e5c660a926c8559cd15d296ce492",
+      "commit": "398bd50b6b431c3751a9c87e814c9accbb2424bd",
       "dirty": true,
       "source_hash": "567bb8d17a6083f16a829dd85921eb3456d3207938d4a7dda87d7bab9af8d7db"
     },
-    "active_task": "T05",
+    "active_task": "T06",
     "next_action": "Run the task pre-flight."
   },
   "legacy": null

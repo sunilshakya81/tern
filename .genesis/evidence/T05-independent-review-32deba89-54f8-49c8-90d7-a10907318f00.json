@@ -1,0 +1,13 @@
+{
+  "task": "T05",
+  "gate": "independent-review",
+  "kind": "review",
+  "attempt": "32deba89-54f8-49c8-90d7-a10907318f00",
+  "human": "Sunil",
+  "reason": "Approved with known bug parked for later (KNOWLEDGE-7efe4e8f): the third independent review of 398bd50 failed FR-31/NFR-9 on git output leaking secrets, including one automatic route through submodules. Re-recorded after adding tern/run.py to T05 scope; code unchanged.",
+  "observed_at": "2026-12-14T16:14:59.877Z",
+  "source_hash": "567bb8d17a6083f16a829dd85921eb3456d3207938d4a7dda87d7bab9af8d7db",
+  "config_hash": "daaeb150e288964d996412d549007330b047a29d3bd82a26401423321bcdcb18",
+  "reviewed_proofs": "44ac2424924578301cc6a5d862fe812e4c72ca7013543ebe60ba8bea46f517e9",
+  "hash": "d35e9e9b54060fbc5420ce97e8e19e13dbf6e74394500971bbf4512e857ef0b0"
+}
