@@ -34,7 +34,7 @@
 
 ### T04 — Runs the target test 3 times and the full suite once in the project Python environment; reports reproduced, passing, flaky or cannot run, and records the baseline for one target test.
 
-- state/risk: active / low
+- state/risk: done / low
 - requirements: FR-6, FR-24, FR-27, NFR-8, NFR-10, AC-9
 - scope: tern/reproduce.py, tests/test_t04.py
 - gates: tests: .venv/bin/python -m pytest -q tests/test_t04.py
@@ -42,7 +42,7 @@
 
 ### T05 — read_file and search stay inside the repository and refuse secret files; repository files, git status, diff and history are observable.
 
-- state/risk: queued / medium
+- state/risk: active / medium
 - requirements: FR-16, FR-31, NFR-9
 - scope: tern/files.py, tests/test_t05.py
 - gates: tests: .venv/bin/python -m pytest -q tests/test_t05.py, independent-review: pending
