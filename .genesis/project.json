@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-12T12:54:12.826Z",
-    "updated_at": "2026-12-13T12:35:14.204Z"
+    "updated_at": "2026-12-14T03:21:46.237Z"
   },
   "policy": {
     "ponytail": "full",
@@ -25,7 +25,7 @@
   "lifecycle": {
     "phase": "build",
     "status": "active",
-    "active_task": "T04",
+    "active_task": "T05",
     "blocker": null,
     "next_action": "Run the task pre-flight."
   },
@@ -272,6 +272,18 @@
       "recorded_at": "2026-12-13T08:07:24.718Z",
       "paths": [
         "tern/rules.py"
+      ],
+      "tags": []
+    },
+    {
+      "id": "DECISION-t04-errors",
+      "title": "Only a call-phase FAILED counts as reproduced",
+      "text": "A target test is reproduced only if pytest reports it FAILED in the call phase, consistently across 3 runs. ERROR (collection, setup, teardown) or not found is reported as cannot run, with pytest's output and the failing phase, and nothing changes. Fixing collection or fixture errors is out of scope for v1.",
+      "status": "accepted",
+      "source": "user, T04, 2026-12-14",
+      "recorded_at": "2026-12-14T03:20:50.830Z",
+      "paths": [
+        "tern/reproduce.py"
       ],
       "tags": []
     }
@@ -535,7 +547,7 @@
     {
       "id": "T04",
       "outcome": "Runs the target test 3 times and the full suite once in the project Python environment; reports reproduced, passing, flaky or cannot run, and records the baseline for one target test.",
-      "state": "active",
+      "state": "done",
       "risk": "low",
       "owner": null,
       "scope": [
@@ -562,8 +574,14 @@
           "kind": "command",
           "command": ".venv/bin/python -m pytest -q tests/test_t04.py",
           "mandatory": true,
-          "status": "pending",
-          "evidence": null
+          "status": "pass",
+          "evidence": {
+            "path": ".genesis/evidence/T04-tests-a41edcad-e7c5-40f7-8783-79b0d1d8d460.json",
+            "hash": "cfed07641357bc2811feedf6cbe8bd004da2b11cbdd592c152b44b266d076254",
+            "source_hash": "3d96ed02cc0908f3917ea7ffd8b4797f2e536980dc91c8bb719a873b8ac61704",
+            "config_hash": "13ea9b9e4ff8e641df6e0fba9c0262d4356bf4e557f470a3e08105d85e4b8952",
+            "observed_at": "2026-12-14T03:21:38.721Z"
+          }
         }
       ],
       "next_action": "Run the task pre-flight.",
@@ -572,7 +590,7 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-12T13:08:48.725Z",
-      "updated_at": "2026-12-12T13:08:48.725Z",
+      "updated_at": "2026-12-14T03:21:46.064Z",
       "base_manifest": {
         ".agents/artifacts/coding-agent-design/01-tdd-loop-context-interface.md": "cf1806722eafd974cb8d71f220ffbd941de8316e911055c6e609a005dcaf3238",
         ".agents/artifacts/coding-agent-design/02-structure-outline.md": "ce79b55ec957fb149cdd2ab7bd0353a1830f57debced9cb83831b6051186bd90",
@@ -599,7 +617,7 @@
     {
       "id": "T05",
       "outcome": "read_file and search stay inside the repository and refuse secret files; repository files, git status, diff and history are observable.",
-      "state": "queued",
+      "state": "active",
       "risk": "medium",
       "owner": null,
       "scope": [
@@ -641,7 +659,31 @@
       "failures": [],
       "limitations": [],
       "created_at": "2026-12-12T13:08:48.800Z",
-      "updated_at": "2026-12-12T13:08:48.801Z"
+      "updated_at": "2026-12-12T13:08:48.801Z",
+      "base_manifest": {
+        ".agents/artifacts/coding-agent-design/01-tdd-loop-context-interface.md": "cf1806722eafd974cb8d71f220ffbd941de8316e911055c6e609a005dcaf3238",
+        ".agents/artifacts/coding-agent-design/02-structure-outline.md": "ce79b55ec957fb149cdd2ab7bd0353a1830f57debced9cb83831b6051186bd90",
+        ".agents/artifacts/coding-agent-design/03-task-order.md": "39d41600ef6fea1800e2f4749647bb413785cb6cda77a20f16baff513cd97d67",
+        ".agents/artifacts/coding-agent-sandbox/01-request-sandbox.md": "d96ac7545f481f27f146388dac584ee204ae2b555c9c580cc473e7f9f6652d6c",
+        ".agents/artifacts/coding-agent-sandbox/02-research-questions-sandbox.md": "e64d75cda8cd2904cdc15160850aad44c776ea95ed85dd29e9d49e72319c5fd4",
+        ".agents/artifacts/coding-agent-sandbox/03-research-sandbox.md": "ef1595c756da09297ab12631a82ec95ac60b2ae85687a6dfca3ab824a0ee2e23",
+        ".agents/artifacts/coding-agent-stage1/01-request-problem-spec.md": "acdf8d56fe800701d9dab0da8959fedf8478148ff3d7d083a1fdb658742f115b",
+        ".agents/artifacts/coding-agent-stage1/02-transcript-stage1-cleaned.md": "fab61d0b413e12f6e6b9119a94d0a03d92c160742f044200233921a50eaee768",
+        ".agents/artifacts/coding-agent-stage1/03-research-questions-boundaries.md": "63fc9c2e31d68f65b22ca77f1da17cecbbb716824e4cc42d2b0315909f50ad3d",
+        ".agents/artifacts/coding-agent-stage1/04-research-boundaries.md": "226786c66e61a75d92eab1262b86b2db77d6cb1ad3e266e2fc0d37dc4912fa6d",
+        ".agents/artifacts/coding-agent-stage1/05-prd-v1-failing-test-agent.md": "84799cc37bd27cdbf36b12a9bceab31be3ed67b5c81d4d6a5f3c41b6639b7046",
+        ".agents/artifacts/coding-agent-tools/01-tdd-permissions.md": "cdebec61bcb73ba679f5c33e19cac5a19543146544754c68151dad89b62d9bca",
+        "SPEC.md": "5a00128af8cd988a5c2f295a927c0c36d1fa825c1ffb794ab78474d67f81d840",
+        "tern/cli.py": "1f4066c418f8210a3c90896066aac219d11a48de3d7f54d39cfc2a1dac8fe5bb",
+        "tern/log.py": "a2b766b54f7d03c407d8adb192dc0b6eca284073860c37028a61da48c7d0dbd3",
+        "tern/reproduce.py": "e516eed74448fa48bc45b19bca7db621cbcf01f87b0d998b5c1a73e6117bc007",
+        "tern/rules.py": "64f8d9122c6f1e5234cb4855599d873f69430625c7a339ec117f77bc52f8be50",
+        "tern/run.py": "317c3bdd5fa215c6a73f92394585fde23fe415d8eb11a8527bae63ae35d96356",
+        "tests/test_t01.py": "5ce8d574ecb682a9056ebf7aa7a36e006201de1f1599b3a0ed910f412beeaa0c",
+        "tests/test_t02.py": "ff0c5d6ab26a7431768873a4f2b1e13f60d089b5ffb2f3c03eaeb9e7187ac1dd",
+        "tests/test_t03.py": "54caf52cef9096faa37169b09b89f8ee07a1fa5afacb2b292afe9bbd8a6e4cbc",
+        "tests/test_t04.py": "54f9322153d0ebedcfb932fc2011ec073ebf538e7f637371e4ea037b55509b7e"
+      }
     },
     {
       "id": "T06",
@@ -1150,6 +1192,30 @@
       "cost": null,
       "stop_reason": null,
       "ended_at": "2026-12-13T12:34:46.420Z"
+    },
+    {
+      "id": "a41edcad-e7c5-40f7-8783-79b0d1d8d460",
+      "task": "T04",
+      "kind": "gate",
+      "command": ".venv/bin/python -m pytest -q tests/test_t04.py",
+      "timeout": 120000,
+      "authorization": null,
+      "pid": 22081,
+      "child_pid": 22152,
+      "started_at": "2026-12-14T03:21:34.737Z",
+      "status": "passed",
+      "before_hash": "3d96ed02cc0908f3917ea7ffd8b4797f2e536980dc91c8bb719a873b8ac61704",
+      "config_hash": "13ea9b9e4ff8e641df6e0fba9c0262d4356bf4e557f470a3e08105d85e4b8952",
+      "environment": {
+        "node": "v26.7.0",
+        "platform": "darwin",
+        "arch": "arm64",
+        "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+        "variables": {}
+      },
+      "cost": null,
+      "stop_reason": null,
+      "ended_at": "2026-12-14T03:21:38.721Z"
     }
   ],
   "authorizations": [],
@@ -1157,13 +1223,13 @@
   "incidents": [],
   "discovery": null,
   "checkpoint": {
-    "at": "2026-12-13T12:35:14.180Z",
+    "at": "2026-12-14T03:21:46.208Z",
     "revision": {
-      "commit": "28b61627f8855036f5f2cf8222ce0eb5c660666c",
+      "commit": "8ec23b79f5a7132216680195b0c93a3b52ea711b",
       "dirty": true,
-      "source_hash": "833f5eb36c1d769322248258258d01c80471ac7b26f8dd1b794064fb78145a43"
+      "source_hash": "3d96ed02cc0908f3917ea7ffd8b4797f2e536980dc91c8bb719a873b8ac61704"
     },
-    "active_task": "T04",
+    "active_task": "T05",
     "next_action": "Run the task pre-flight."
   },
   "legacy": null
